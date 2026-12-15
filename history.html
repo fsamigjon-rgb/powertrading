@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POWERTRADING — History</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+  
+
+  
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><div class="logo-mark">P</div>POWERTRADING</div>
+      <div class="nav-section">Asosiy</div>
+      <a href="index.html" class="nav-item">Overview</a>
+      <a href="session.html" class="nav-item">Session</a>
+      <a href="history.html" class="nav-item active">History</a>
+      <a href="performance.html" class="nav-item">Performance</a>
+      <div class="nav-section">Pul</div>
+      <a href="wallet.html" class="nav-item">Wallet</a>
+      <div class="nav-section">Hisob</div>
+      <a href="plan.html" class="nav-item">Plan</a>
+      <div class="plan-badge"><div class="name">Elite · $2,500</div><div class="progress"><div class="progress-bar" style="width:25%"></div></div></div>
+    </aside>
+    <main class="main">
+      <div class="header"><h1>History</h1><div class="balance-pill">12 sessions</div></div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="text-align:left;color:var(--muted);">
+              <th style="padding:12px 16px;">Session</th>
+              <th style="padding:12px;">Date</th>
+              <th style="padding:12px;">Duration</th>
+              <th style="padding:12px;">Trades</th>
+              <th style="padding:12px;">Win</th>
+              <th style="padding:12px;">P&L</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-top:1px solid var(--border);">
+              <td style="padding:12px 16px;font-weight:600;">S-12</td>
+              <td style="padding:12px;">13 Dec, 14:20</td>
+              <td style="padding:12px;">60 min</td>
+              <td style="padding:12px;">47</td>
+              <td style="padding:12px;">68%</td>
+              <td style="padding:12px;color:var(--green-600);font-weight:600;">+$312.40</td>
+            </tr>
+            <tr style="border-top:1px solid var(--border);">
+              <td style="padding:12px 16px;font-weight:600;">S-11</td>
+              <td style="padding:12px;">13 Dec, 10:05</td>
+              <td style="padding:12px;">58 min</td>
+              <td style="padding:12px;">39</td>
+              <td style="padding:12px;">61%</td>
+              <td style="padding:12px;color:var(--green-600);font-weight:600;">+$187.20</td>
+            </tr>
+            <tr style="border-top:1px solid var(--border);">
+              <td style="padding:12px 16px;font-weight:600;">S-10</td>
+              <td style="padding:12px;">12 Dec, 16:40</td>
+              <td style="padding:12px;">42 min</td>
+              <td style="padding:12px;">28</td>
+              <td style="padding:12px;">54%</td>
+              <td style="padding:12px;color:var(--danger);font-weight:600;">-$64.80</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+<script>
+  const btn = document.getElementById("menuBtn");
+  const sidebar = document.querySelector(".sidebar");
+  const overlay = document.getElementById("overlay");
+  if (btn && sidebar) {
+    btn.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("open");
+    });
+    overlay.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+    });
+  }
+</script>
+
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-nav">
+  <a href="index.html" class="mobile-nav-item ">
+    <span class="icon">⌂</span>
+    <span>Overview</span>
+  </a>
+  <a href="session.html" class="mobile-nav-item ">
+    <span class="icon">▶</span>
+    <span>Session</span>
+  </a>
+  <a href="history.html" class="mobile-nav-item active">
+    <span class="icon">☰</span>
+    <span>History</span>
+  </a>
+  <a href="wallet.html" class="mobile-nav-item ">
+    <span class="icon">$</span>
+    <span>Wallet</span>
+  </a>
+  <a href="plan.html" class="mobile-nav-item ">
+    <span class="icon">★</span>
+    <span>Plan</span>
+  </a>
+</nav>
+
+
+<script>
+(function(){
+  var btn = document.getElementById("menuBtn");
+  var sidebar = document.querySelector(".sidebar");
+  var overlay = document.getElementById("overlay");
+  if (!btn || !sidebar) return;
+
+  function openMenu(){
+    sidebar.classList.add("open");
+    overlay.style.display = "block";
+  }
+  function closeMenu(){
+    sidebar.classList.remove("open");
+    overlay.style.display = "none";
+  }
+
+  btn.addEventListener("click", function(){
+    if (sidebar.classList.contains("open")) closeMenu();
+    else openMenu();
+  });
+  overlay.addEventListener("click", closeMenu);
+
+  // Close when clicking a nav link
+  sidebar.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", closeMenu);
+  });
+})();
+</script>
+
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav id="bottomNav" style="display:none; position:fixed; bottom:0; left:0; right:0; height:64px; background:#fff; border-top:1px solid #e2e8f0; z-index:999; padding:0 8px; box-shadow:0 -2px 12px rgba(0,0,0,0.06);">
+    <div style="display:flex; height:100%; align-items:center; justify-content:space-around;">
+      <a href="index.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">⌂</div>Overview
+      </a>
+      <a href="session.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">▶</div>Session
+      </a>
+      <a href="wallet.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">💰</div>Wallet
+      </a>
+      <a href="plan.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">⭐</div>Plan
+      </a>
+      <a href="history.html" style="flex:1; text-align:center; text-decoration:none; color:#16a34a; font-weight:700; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">📋</div>History
+      </a>
+    </div>
+  </nav>
+  <style>
+    @media (max-width: 900px) {
+      #bottomNav { display: block !important; }
+      .main { padding-bottom: 80px !important; }
+      .sidebar { display: none !important; }
+    }
+  </style>
+
+</body>
+</html>

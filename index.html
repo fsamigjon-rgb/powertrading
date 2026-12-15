@@ -2,222 +2,247 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>POWERTRADING — AI bilan aqlli savdo</title>
-  <meta name="description" content="POWERTRADING — AI Copilot yordamida aksiya savdosi. Aniq Entry, Stop, T1, T2 zonalari." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>POWERTRADING — Overview</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/app.css" />
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="header-inner">
-      <a href="index.html" class="logo">
+  
+
+  
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
         <div class="logo-mark">P</div>
         POWERTRADING
+      </div>
+      <div class="nav-section">Asosiy</div>
+      <a href="index.html" class="nav-item active">Overview</a>
+      <a href="session.html" class="nav-item">Session</a>
+      <a href="history.html" class="nav-item">History</a>
+      <a href="performance.html" class="nav-item">Performance</a>
+      <div class="nav-section">Pul</div>
+      <a href="wallet.html" class="nav-item">Wallet</a>
+      <div class="nav-section">Hisob</div>
+      <a href="plan.html" class="nav-item">Plan</a>
+      <div class="plan-badge">
+        <div class="name">Elite · $2,500</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">$7,500 → Sovereign</div>
+        <div class="progress"><div class="progress-bar" style="width:25%"></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <h1>Overview</h1>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="balance-pill">Balance <strong>$2,500.00</strong></div>
+          <a href="wallet.html" class="btn btn-primary">Deposit</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Balance</div>
+          <div class="stat-value">$2,500.00</div>
+          <div class="stat-sub">Ready to trade</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Net Profit (30d)</div>
+          <div class="stat-value green">+$1,184.60</div>
+          <div class="stat-sub">+47.4%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sessions (30d)</div>
+          <div class="stat-value">12</div>
+          <div class="stat-sub">up to 3 a day</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Win Rate</div>
+          <div class="stat-value">67%</div>
+          <div class="stat-sub">142 / 212 trades</div>
+        </div>
+      </div>
+
+      <div class="session-grid">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;">
+            <span class="status-dot" style="background:var(--gray-500);animation:none;"></span>
+            <span style="color:var(--muted);">Paused</span>
+            <span style="margin-left:auto;color:var(--muted);">Elite · 60 min</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:24px;margin-bottom:20px;">
+            <div class="timer-circle">
+              <svg width="100" height="100">
+                <circle cx="50" cy="50" r="44" stroke="#e2e8f0" stroke-width="6" fill="none"/>
+                <circle cx="50" cy="50" r="44" stroke="#16a34a" stroke-width="6" fill="none"
+                  stroke-dasharray="276.5" stroke-dashoffset="90" stroke-linecap="round"
+                  transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="timer-text">
+                <div class="time">2:43</div>
+                <div class="label">until next</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:13px;color:var(--muted);">Next session</div>
+              <div style="font-size:26px;font-weight:700;">02:54</div>
+              <div style="font-size:13px;color:var(--muted);">Last <span style="color:var(--green-600);font-weight:600;">+$312.40</span></div>
+            </div>
+          </div>
+
+          <div class="meta-row">
+            <div class="meta-item"><div class="meta-label">Will trade</div><div class="meta-value">$2,500</div></div>
+            <div class="meta-item"><div class="meta-label">Runs for</div><div class="meta-value">60 min</div></div>
+            <div class="meta-item"><div class="meta-label">Pause</div><div class="meta-value">3 h</div></div>
+            <div class="meta-item"><div class="meta-label">Today</div><div class="meta-value">0 of 3</div></div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:18px;">
+            <a href="session.html" class="btn btn-primary" style="flex:1;">▶ Start session</a>
+            <a href="plan.html" class="btn btn-secondary">Plans</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Your plan</div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:4px;">$2,500 deposited</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Elite · 60 min · 3% fee · 3h pause</div>
+
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--muted);">Daily budget</span><span>85%</span>
+            </div>
+            <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--muted);">To Sovereign</span><span>+$7,500</span>
+            </div>
+            <div class="progress"><div class="progress-bar" style="width:25%"></div></div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:18px;">
+            <a href="wallet.html" class="btn btn-secondary" style="flex:1;">Deposit</a>
+            <a href="wallet.html" class="btn btn-secondary" style="flex:1;">Withdraw</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div style="font-weight:600;">Last session · P&L</div>
+          <a href="session.html" style="font-size:13px;color:var(--green-600);font-weight:500;">Open →</a>
+        </div>
+        <div class="pnl-big">+$312.40</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;">47 trades · 68% win rate</div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  const btn = document.getElementById("menuBtn");
+  const sidebar = document.querySelector(".sidebar");
+  const overlay = document.getElementById("overlay");
+  if (btn && sidebar) {
+    btn.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("open");
+    });
+    overlay.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+    });
+  }
+</script>
+
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-nav">
+  <a href="index.html" class="mobile-nav-item active">
+    <span class="icon">⌂</span>
+    <span>Overview</span>
+  </a>
+  <a href="session.html" class="mobile-nav-item ">
+    <span class="icon">▶</span>
+    <span>Session</span>
+  </a>
+  <a href="history.html" class="mobile-nav-item ">
+    <span class="icon">☰</span>
+    <span>History</span>
+  </a>
+  <a href="wallet.html" class="mobile-nav-item ">
+    <span class="icon">$</span>
+    <span>Wallet</span>
+  </a>
+  <a href="plan.html" class="mobile-nav-item ">
+    <span class="icon">★</span>
+    <span>Plan</span>
+  </a>
+</nav>
+
+
+<script>
+(function(){
+  var btn = document.getElementById("menuBtn");
+  var sidebar = document.querySelector(".sidebar");
+  var overlay = document.getElementById("overlay");
+  if (!btn || !sidebar) return;
+
+  function openMenu(){
+    sidebar.classList.add("open");
+    overlay.style.display = "block";
+  }
+  function closeMenu(){
+    sidebar.classList.remove("open");
+    overlay.style.display = "none";
+  }
+
+  btn.addEventListener("click", function(){
+    if (sidebar.classList.contains("open")) closeMenu();
+    else openMenu();
+  });
+  overlay.addEventListener("click", closeMenu);
+
+  // Close when clicking a nav link
+  sidebar.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", closeMenu);
+  });
+})();
+</script>
+
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav id="bottomNav" style="display:none; position:fixed; bottom:0; left:0; right:0; height:64px; background:#fff; border-top:1px solid #e2e8f0; z-index:999; padding:0 8px; box-shadow:0 -2px 12px rgba(0,0,0,0.06);">
+    <div style="display:flex; height:100%; align-items:center; justify-content:space-around;">
+      <a href="index.html" style="flex:1; text-align:center; text-decoration:none; color:#16a34a; font-weight:700; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">⌂</div>Overview
       </a>
-
-      <nav class="nav">
-        <a href="#how">Qanday ishlaydi</a>
-        <a href="#features">Imkoniyatlar</a>
-        <a href="#plans">Tariflar</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <div class="header-actions">
-        <a href="app/index.html" class="btn btn-ghost">Kirish</a>
-        <a href="app/index.html" class="btn btn-primary">Boshlash</a>
-      </div>
+      <a href="session.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">▶</div>Session
+      </a>
+      <a href="wallet.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">💰</div>Wallet
+      </a>
+      <a href="plan.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">⭐</div>Plan
+      </a>
+      <a href="history.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">📋</div>History
+      </a>
     </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-badge">
-            <span style="width:8px;height:8px;background:var(--green-500);border-radius:50%;"></span>
-            AI Copilot · Real-time Signal
-          </div>
-
-          <h1>
-            Savdoni AI bilan<br>
-            <span>boshqaring</span>
-          </h1>
-
-          <p class="hero-desc">
-            POWERTRADING — har bir mijoz uchun alohida hisob. 
-            AI Copilot Entry, Stop, T1 va T2 zonalarini aniq ko‘rsatadi. 
-            Siz faqat Start ni bosasiz.
-          </p>
-
-          <div class="hero-actions">
-            <a href="app/index.html" class="btn btn-primary">Hisob ochish</a>
-            <a href="#how" class="btn btn-secondary">Qanday ishlaydi</a>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat-item">
-              <div class="num">AI</div>
-              <div class="label">Copilot signal</div>
-            </div>
-            <div class="stat-item">
-              <div class="num">T1·T2</div>
-              <div class="label">Aniq targetlar</div>
-            </div>
-            <div class="stat-item">
-              <div class="num">24/7</div>
-              <div class="label">Session nazorati</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right visual card -->
-        <div class="card" style="padding:0; overflow:hidden; box-shadow: var(--shadow-lg);">
-          <div style="background:linear-gradient(135deg, var(--green-600), var(--green-800)); padding:20px 24px; color:white;">
-            <div style="font-size:13px; opacity:0.85; margin-bottom:4px;">Live Session</div>
-            <div style="font-size:28px; font-weight:700;">+$1,184.60</div>
-            <div style="font-size:13px; opacity:0.8;">Win rate 67% · 12 sessions</div>
-          </div>
-          <div style="padding:20px 24px;">
-            <div style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Active Signal</div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-              <div>
-                <div style="font-weight:700; font-size:18px;">AAPL</div>
-                <div style="font-size:12px; color:var(--green-600); font-weight:600;">BUY · STRONG</div>
-              </div>
-              <div style="text-align:right; font-size:13px; color:var(--text-muted);">AI 8/10</div>
-            </div>
-            <!-- Mini zones -->
-            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center; font-size:12px;">
-              <div>
-                <div style="color:var(--danger); font-weight:600;">Stop</div>
-                <div style="font-weight:600;">$174.20</div>
-              </div>
-              <div>
-                <div style="color:var(--text-muted); font-weight:600;">Entry</div>
-                <div style="font-weight:600;">$178.45</div>
-              </div>
-              <div>
-                <div style="color:var(--green-600); font-weight:600;">T1</div>
-                <div style="font-weight:600;">$184.80</div>
-              </div>
-              <div>
-                <div style="color:var(--green-500); font-weight:600;">T2</div>
-                <div style="font-weight:600;">$191.50</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="section" id="how">
-    <div class="container">
-      <div class="section-header">
-        <h2>Qanday ishlaydi</h2>
-        <p>To‘rt qadam. Hech narsa sozlash shart emas.</p>
-      </div>
-
-      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
-        <div class="card" style="text-align:center;">
-          <div style="width:48px;height:48px;background:var(--green-100);color:var(--green-700);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 16px;">1</div>
-          <div style="font-weight:700; margin-bottom:6px;">Hisob oching</div>
-          <div style="font-size:14px; color:var(--text-muted);">Minimal depozit bilan boshlang</div>
-        </div>
-        <div class="card" style="text-align:center;">
-          <div style="width:48px;height:48px;background:var(--green-100);color:var(--green-700);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 16px;">2</div>
-          <div style="font-weight:700; margin-bottom:6px;">Start bosing</div>
-          <div style="font-size:14px; color:var(--text-muted);">Session avtomatik boshlanadi</div>
-        </div>
-        <div class="card" style="text-align:center;">
-          <div style="width:48px;height:48px;background:var(--green-100);color:var(--green-700);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 16px;">3</div>
-          <div style="font-weight:700; margin-bottom:6px;">AI savdo qiladi</div>
-          <div style="font-size:14px; color:var(--text-muted);">Entry · Stop · T1 · T2 aniq</div>
-        </div>
-        <div class="card" style="text-align:center;">
-          <div style="width:48px;height:48px;background:var(--green-100);color:var(--green-700);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0 auto 16px;">4</div>
-          <div style="font-weight:700; margin-bottom:6px;">Natijani oling</div>
-          <div style="font-size:14px; color:var(--text-muted);">Session tugagach balansda</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Features -->
-  <section class="section" id="features" style="background:var(--white);">
-    <div class="container">
-      <div class="section-header">
-        <h2>Nima uchun POWERTRADING</h2>
-        <p>Har bir detal professional savdogarlar uchun.</p>
-      </div>
-
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
-        <div class="card">
-          <div style="font-size:24px; margin-bottom:12px;">🎯</div>
-          <div style="font-weight:700; margin-bottom:6px;">Aniq zonalar</div>
-          <div style="font-size:14px; color:var(--text-muted);">Har bir signalda Entry, Stop, T1 va T2 narxlari ko‘rinadi.</div>
-        </div>
-        <div class="card">
-          <div style="font-size:24px; margin-bottom:12px;">🤖</div>
-          <div style="font-weight:700; margin-bottom:6px;">AI Copilot</div>
-          <div style="font-size:14px; color:var(--text-muted);">Texnik tahlil + AI qarori. Siz faqat kuzatasiz.</div>
-        </div>
-        <div class="card">
-          <div style="font-size:24px; margin-bottom:12px;">⏱</div>
-          <div style="font-weight:700; margin-bottom:6px;">Session asosida</div>
-          <div style="font-size:14px; color:var(--text-muted);">Vaqt chegarali savdo. Risk nazorat ostida.</div>
-        </div>
-        <div class="card">
-          <div style="font-size:24px; margin-bottom:12px;">🔐</div>
-          <div style="font-weight:700; margin-bottom:6px;">Xavfsiz chiqarish</div>
-          <div style="font-size:14px; color:var(--text-muted);">2FA bilan withdraw. Session paytida pul qulflanmaydi.</div>
-        </div>
-        <div class="card">
-          <div style="font-size:24px; margin-bottom:12px;">📊</div>
-          <div style="font-weight:700; margin-bottom:6px;">To‘liq statistika</div>
-          <div style="font-size:14px; color:var(--text-muted);">Win rate, profit factor, eng yaxshi symbol lar.</div>
-        </div>
-        <div class="card">
-          <div style="font-size:24px; margin-bottom:12px;">⚡</div>
-          <div style="font-weight:700; margin-bottom:6px;">Tez va barqaror</div>
-          <div style="font-size:14px; color:var(--text-muted);">Yengil kod. 24/7 ishlaydi. Qotmaydi.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section">
-    <div class="container">
-      <div class="card" style="text-align:center; padding:48px 24px; background:linear-gradient(135deg, var(--green-50), var(--white)); border-color:var(--green-200);">
-        <h2 style="font-size:32px; font-weight:800; margin-bottom:12px;">Tayyormisiz?</h2>
-        <p style="color:var(--text-muted); margin-bottom:28px; max-width:420px; margin-left:auto; margin-right:auto;">
-          Hisob oching va birinchi sessionni bugun boshlang.
-        </p>
-        <a href="app/index.html" class="btn btn-primary" style="padding:14px 32px; font-size:16px;">Hisob ochish</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer style="padding:40px 0; border-top:1px solid var(--border); background:var(--white);">
-    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-      <div class="logo" style="font-size:16px;">
-        <div class="logo-mark" style="width:28px;height:28px;font-size:13px;">P</div>
-        POWERTRADING
-      </div>
-      <div style="font-size:13px; color:var(--text-muted);">
-        © 2026 POWERTRADING. Barcha huquqlar himoyalangan.
-      </div>
-    </div>
-  </footer>
+  </nav>
+  <style>
+    @media (max-width: 900px) {
+      #bottomNav { display: block !important; }
+      .main { padding-bottom: 80px !important; }
+      .sidebar { display: none !important; }
+    }
+  </style>
 
 </body>
 </html>
