@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>POWERTRADING — Session</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <style>
+    .signal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .sig-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+    }
+    .sig-badge {
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 6px;
+    }
+    .sig-badge.buy { background: #dcfce7; color: #15803d; }
+    .sig-badge.sell { background: #fee2e2; color: #b91c1c; }
+    .zone-bar {
+      height: 48px; background: #f0fdf4; border-radius: 10px;
+      position: relative; margin-bottom: 12px; overflow: hidden;
+    }
+    .zone-line {
+      position: absolute; top: 0; bottom: 0; width: 2px;
+    }
+    .zone-label {
+      position: absolute; top: 4px; transform: translateX(-50%);
+      font-size: 10px; font-weight: 700;
+    }
+    .zone-marker {
+      position: absolute; top: 50%; transform: translate(-50%,-50%);
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2px solid white; box-shadow: 0 0 6px rgba(22,163,74,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  
+
+  
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo"><div class="logo-mark">P</div>POWERTRADING</div>
+      <div class="nav-section">Asosiy</div>
+      <a href="index.html" class="nav-item">Overview</a>
+      <a href="session.html" class="nav-item active">Session</a>
+      <a href="history.html" class="nav-item">History</a>
+      <a href="performance.html" class="nav-item">Performance</a>
+      <div class="nav-section">Pul</div>
+      <a href="wallet.html" class="nav-item">Wallet</a>
+      <div class="nav-section">Hisob</div>
+      <a href="plan.html" class="nav-item">Plan</a>
+      <div class="plan-badge">
+        <div class="name">Elite · $2,500</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">$7,500 → Sovereign</div>
+        <div class="progress"><div class="progress-bar" style="width:25%"></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <div>
+          <h1 style="display:flex;align-items:center;gap:10px;">
+            Session
+            <span style="font-size:12px;background:#dcfce7;color:#15803d;padding:3px 8px;border-radius:6px;font-weight:600;">● Live</span>
+            <span style="font-size:12px;background:#f0fdf4;color:#166534;padding:3px 8px;border-radius:6px;font-weight:600;">AI Copilot</span>
+          </h1>
+          <div style="font-size:13px;color:var(--muted);">Session S-1 · Elite · $2,500</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div class="balance-pill">Balance <strong>$2,500.00</strong></div>
+          <button class="btn btn-secondary" id="btn-stop">Stop</button>
+        </div>
+      </div>
+
+      <div class="session-grid">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;">
+            <span class="status-dot"></span>
+            <span>Live · AI is trading</span>
+            <span style="margin-left:auto;color:var(--muted);font-size:12px;">Started 14:20 · ends 15:20</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:24px;margin-bottom:18px;">
+            <div class="timer-circle">
+              <svg width="100" height="100">
+                <circle cx="50" cy="50" r="44" stroke="#e2e8f0" stroke-width="6" fill="none"/>
+                <circle id="ring" cx="50" cy="50" r="44" stroke="#16a34a" stroke-width="6" fill="none"
+                  stroke-dasharray="276.5" stroke-dashoffset="40" stroke-linecap="round"
+                  transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="timer-text">
+                <div class="time" id="timer">48:32</div>
+                <div class="label">left of 60 min</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:13px;color:var(--muted);">P&L so far</div>
+              <div class="pnl-big" id="pnl">+$0.00</div>
+              <div style="font-size:13px;color:var(--muted);" id="pnl-pct">+0.00% of capital</div>
+            </div>
+          </div>
+
+          <div class="meta-row">
+            <div class="meta-item"><div class="meta-label">Trades</div><div class="meta-value" id="trades">0</div></div>
+            <div class="meta-item"><div class="meta-label">Pace</div><div class="meta-value" id="pace">0/min</div></div>
+            <div class="meta-item"><div class="meta-label">Win rate</div><div class="meta-value" id="winrate">—</div></div>
+            <div class="meta-item"><div class="meta-label">Fee</div><div class="meta-value">3%</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">AI Copilot · last action</div>
+          <div id="ai-action" style="font-size:15px;font-weight:500;line-height:1.5;">
+            Waiting for signals...
+          </div>
+          <div id="ai-reason" style="font-size:13px;color:var(--muted);margin-top:8px;">—</div>
+        </div>
+      </div>
+
+      <!-- Signals with Entry / Stop / T1 / T2 -->
+      <div class="card" style="margin-bottom:16px;">
+        <div style="font-weight:600;margin-bottom:14px;">Active Signals · Entry / Stop / T1 / T2</div>
+        <div id="signals"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Demo signals with clear zones
+    const demoSignals = [
+      {
+        symbol: "AAPL", side: "buy", strong: true, confidence: 8, score: 5, of: 6,
+        entry: 178.45, stop: 174.20, t1: 184.80, t2: 191.50,
+        reason: "Trend: price > EMA50 > EMA200 · RSI 41 · Volume spike"
+      },
+      {
+        symbol: "NVDA", side: "buy", strong: false, confidence: 6, score: 4, of: 6,
+        entry: 142.30, stop: 137.80, t1: 149.60, t2: 156.20,
+        reason: "Breakout above 20-day high · ATR expansion"
+      }
+    ];
+
+    function renderSignal(s) {
+      const isBuy = s.side === "buy";
+      const prices = [s.stop, s.entry, s.t1, s.t2];
+      const min = Math.min(...prices), max = Math.max(...prices), range = max - min || 1;
+      const pct = p => ((p - min) / range) * 100;
+
+      return `
+        <div class="signal-card">
+          <div class="sig-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="sig-badge ${isBuy ? 'buy' : 'sell'}">${isBuy ? 'BUY' : 'SELL'}</span>
+              <span style="font-size:17px;font-weight:700;">${s.symbol}</span>
+              ${s.strong ? '<span style="font-size:11px;background:#f0fdf4;color:#166534;padding:2px 7px;border-radius:5px;font-weight:600;">STRONG</span>' : ''}
+            </div>
+            <div style="font-size:12px;color:var(--muted);text-align:right;">
+              AI ${s.confidence}/10<br>${s.score}/${s.of} checks
+            </div>
+          </div>
+
+          <div class="zone-bar">
+            <div class="zone-line" style="left:${pct(s.stop)}%;background:#ef4444;"></div>
+            <div class="zone-label" style="left:${pct(s.stop)}%;color:#ef4444;">STOP</div>
+
+            <div class="zone-marker" style="left:${pct(s.entry)}%;background:#16a34a;"></div>
+            <div class="zone-label" style="left:${pct(s.entry)}%;bottom:4px;top:auto;color:#16a34a;">ENTRY</div>
+
+            <div class="zone-line" style="left:${pct(s.t1)}%;background:#22c55e;"></div>
+            <div class="zone-label" style="left:${pct(s.t1)}%;color:#16a34a;">T1</div>
+
+            <div class="zone-line" style="left:${pct(s.t2)}%;background:#4ade80;"></div>
+            <div class="zone-label" style="left:${pct(s.t2)}%;color:#22c55e;">T2</div>
+          </div>
+
+          <div class="signal-zones">
+            <div><div class="z-label" style="color:#ef4444;">Stop</div><div class="z-price">$${s.stop.toFixed(2)}</div></div>
+            <div><div class="z-label" style="color:var(--muted);">Entry</div><div class="z-price">$${s.entry.toFixed(2)}</div></div>
+            <div><div class="z-label" style="color:#16a34a;">T1</div><div class="z-price">$${s.t1.toFixed(2)}</div></div>
+            <div><div class="z-label" style="color:#22c55e;">T2</div><div class="z-price">$${s.t2.toFixed(2)}</div></div>
+          </div>
+
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+            ${s.reason}
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("signals").innerHTML = demoSignals.map(renderSignal).join("");
+
+    // Simple demo timer
+    let left = 48 * 60 + 32;
+    setInterval(() => {
+      if (left <= 0) return;
+      left--;
+      const m = Math.floor(left / 60), s = left % 60;
+      document.getElementById("timer").textContent = `${m}:${s.toString().padStart(2,"0")}`;
+    }, 1000);
+  </script>
+
+<script>
+  const btn = document.getElementById("menuBtn");
+  const sidebar = document.querySelector(".sidebar");
+  const overlay = document.getElementById("overlay");
+  if (btn && sidebar) {
+    btn.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("open");
+    });
+    overlay.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+    });
+  }
+</script>
+
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-nav">
+  <a href="index.html" class="mobile-nav-item ">
+    <span class="icon">⌂</span>
+    <span>Overview</span>
+  </a>
+  <a href="session.html" class="mobile-nav-item active">
+    <span class="icon">▶</span>
+    <span>Session</span>
+  </a>
+  <a href="history.html" class="mobile-nav-item ">
+    <span class="icon">☰</span>
+    <span>History</span>
+  </a>
+  <a href="wallet.html" class="mobile-nav-item ">
+    <span class="icon">$</span>
+    <span>Wallet</span>
+  </a>
+  <a href="plan.html" class="mobile-nav-item ">
+    <span class="icon">★</span>
+    <span>Plan</span>
+  </a>
+</nav>
+
+
+<script>
+(function(){
+  var btn = document.getElementById("menuBtn");
+  var sidebar = document.querySelector(".sidebar");
+  var overlay = document.getElementById("overlay");
+  if (!btn || !sidebar) return;
+
+  function openMenu(){
+    sidebar.classList.add("open");
+    overlay.style.display = "block";
+  }
+  function closeMenu(){
+    sidebar.classList.remove("open");
+    overlay.style.display = "none";
+  }
+
+  btn.addEventListener("click", function(){
+    if (sidebar.classList.contains("open")) closeMenu();
+    else openMenu();
+  });
+  overlay.addEventListener("click", closeMenu);
+
+  // Close when clicking a nav link
+  sidebar.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", closeMenu);
+  });
+})();
+</script>
+
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav id="bottomNav" style="display:none; position:fixed; bottom:0; left:0; right:0; height:64px; background:#fff; border-top:1px solid #e2e8f0; z-index:999; padding:0 8px; box-shadow:0 -2px 12px rgba(0,0,0,0.06);">
+    <div style="display:flex; height:100%; align-items:center; justify-content:space-around;">
+      <a href="index.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">⌂</div>Overview
+      </a>
+      <a href="session.html" style="flex:1; text-align:center; text-decoration:none; color:#16a34a; font-weight:700; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">▶</div>Session
+      </a>
+      <a href="wallet.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">💰</div>Wallet
+      </a>
+      <a href="plan.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">⭐</div>Plan
+      </a>
+      <a href="history.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">📋</div>History
+      </a>
+    </div>
+  </nav>
+  <style>
+    @media (max-width: 900px) {
+      #bottomNav { display: block !important; }
+      .main { padding-bottom: 80px !important; }
+      .sidebar { display: none !important; }
+    }
+  </style>
+
+</body>
+</html>

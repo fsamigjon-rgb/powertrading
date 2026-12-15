@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>POWERTRADING — Overview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+  
+
+  
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark">P</div>
+        POWERTRADING
+      </div>
+      <div class="nav-section">Asosiy</div>
+      <a href="index.html" class="nav-item active">Overview</a>
+      <a href="session.html" class="nav-item">Session</a>
+      <a href="history.html" class="nav-item">History</a>
+      <a href="performance.html" class="nav-item">Performance</a>
+      <div class="nav-section">Pul</div>
+      <a href="wallet.html" class="nav-item">Wallet</a>
+      <div class="nav-section">Hisob</div>
+      <a href="plan.html" class="nav-item">Plan</a>
+      <div class="plan-badge">
+        <div class="name">Elite · $2,500</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">$7,500 → Sovereign</div>
+        <div class="progress"><div class="progress-bar" style="width:25%"></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <h1>Overview</h1>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="balance-pill">Balance <strong>$2,500.00</strong></div>
+          <a href="wallet.html" class="btn btn-primary">Deposit</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Balance</div>
+          <div class="stat-value">$2,500.00</div>
+          <div class="stat-sub">Ready to trade</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Net Profit (30d)</div>
+          <div class="stat-value green">+$1,184.60</div>
+          <div class="stat-sub">+47.4%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sessions (30d)</div>
+          <div class="stat-value">12</div>
+          <div class="stat-sub">up to 3 a day</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Win Rate</div>
+          <div class="stat-value">67%</div>
+          <div class="stat-sub">142 / 212 trades</div>
+        </div>
+      </div>
+
+      <div class="session-grid">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:13px;">
+            <span class="status-dot" style="background:var(--gray-500);animation:none;"></span>
+            <span style="color:var(--muted);">Paused</span>
+            <span style="margin-left:auto;color:var(--muted);">Elite · 60 min</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:24px;margin-bottom:20px;">
+            <div class="timer-circle">
+              <svg width="100" height="100">
+                <circle cx="50" cy="50" r="44" stroke="#e2e8f0" stroke-width="6" fill="none"/>
+                <circle cx="50" cy="50" r="44" stroke="#16a34a" stroke-width="6" fill="none"
+                  stroke-dasharray="276.5" stroke-dashoffset="90" stroke-linecap="round"
+                  transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="timer-text">
+                <div class="time">2:43</div>
+                <div class="label">until next</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:13px;color:var(--muted);">Next session</div>
+              <div style="font-size:26px;font-weight:700;">02:54</div>
+              <div style="font-size:13px;color:var(--muted);">Last <span style="color:var(--green-600);font-weight:600;">+$312.40</span></div>
+            </div>
+          </div>
+
+          <div class="meta-row">
+            <div class="meta-item"><div class="meta-label">Will trade</div><div class="meta-value">$2,500</div></div>
+            <div class="meta-item"><div class="meta-label">Runs for</div><div class="meta-value">60 min</div></div>
+            <div class="meta-item"><div class="meta-label">Pause</div><div class="meta-value">3 h</div></div>
+            <div class="meta-item"><div class="meta-label">Today</div><div class="meta-value">0 of 3</div></div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:18px;">
+            <a href="session.html" class="btn btn-primary" style="flex:1;">▶ Start session</a>
+            <a href="plan.html" class="btn btn-secondary">Plans</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Your plan</div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:4px;">$2,500 deposited</div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Elite · 60 min · 3% fee · 3h pause</div>
+
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--muted);">Daily budget</span><span>85%</span>
+            </div>
+            <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--muted);">To Sovereign</span><span>+$7,500</span>
+            </div>
+            <div class="progress"><div class="progress-bar" style="width:25%"></div></div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:18px;">
+            <a href="wallet.html" class="btn btn-secondary" style="flex:1;">Deposit</a>
+            <a href="wallet.html" class="btn btn-secondary" style="flex:1;">Withdraw</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div style="font-weight:600;">Last session · P&L</div>
+          <a href="session.html" style="font-size:13px;color:var(--green-600);font-weight:500;">Open →</a>
+        </div>
+        <div class="pnl-big">+$312.40</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;">47 trades · 68% win rate</div>
+      </div>
+    </main>
+  </div>
+
+<script>
+  const btn = document.getElementById("menuBtn");
+  const sidebar = document.querySelector(".sidebar");
+  const overlay = document.getElementById("overlay");
+  if (btn && sidebar) {
+    btn.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("open");
+    });
+    overlay.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+    });
+  }
+</script>
+
+
+<!-- Mobile Bottom Nav -->
+<nav class="mobile-nav">
+  <a href="index.html" class="mobile-nav-item active">
+    <span class="icon">⌂</span>
+    <span>Overview</span>
+  </a>
+  <a href="session.html" class="mobile-nav-item ">
+    <span class="icon">▶</span>
+    <span>Session</span>
+  </a>
+  <a href="history.html" class="mobile-nav-item ">
+    <span class="icon">☰</span>
+    <span>History</span>
+  </a>
+  <a href="wallet.html" class="mobile-nav-item ">
+    <span class="icon">$</span>
+    <span>Wallet</span>
+  </a>
+  <a href="plan.html" class="mobile-nav-item ">
+    <span class="icon">★</span>
+    <span>Plan</span>
+  </a>
+</nav>
+
+
+<script>
+(function(){
+  var btn = document.getElementById("menuBtn");
+  var sidebar = document.querySelector(".sidebar");
+  var overlay = document.getElementById("overlay");
+  if (!btn || !sidebar) return;
+
+  function openMenu(){
+    sidebar.classList.add("open");
+    overlay.style.display = "block";
+  }
+  function closeMenu(){
+    sidebar.classList.remove("open");
+    overlay.style.display = "none";
+  }
+
+  btn.addEventListener("click", function(){
+    if (sidebar.classList.contains("open")) closeMenu();
+    else openMenu();
+  });
+  overlay.addEventListener("click", closeMenu);
+
+  // Close when clicking a nav link
+  sidebar.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", closeMenu);
+  });
+})();
+</script>
+
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav id="bottomNav" style="display:none; position:fixed; bottom:0; left:0; right:0; height:64px; background:#fff; border-top:1px solid #e2e8f0; z-index:999; padding:0 8px; box-shadow:0 -2px 12px rgba(0,0,0,0.06);">
+    <div style="display:flex; height:100%; align-items:center; justify-content:space-around;">
+      <a href="index.html" style="flex:1; text-align:center; text-decoration:none; color:#16a34a; font-weight:700; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">⌂</div>Overview
+      </a>
+      <a href="session.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">▶</div>Session
+      </a>
+      <a href="wallet.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">💰</div>Wallet
+      </a>
+      <a href="plan.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">⭐</div>Plan
+      </a>
+      <a href="history.html" style="flex:1; text-align:center; text-decoration:none; color:#64748b; font-size:11px; font-weight:500; padding:8px 4px;">
+        <div style="font-size:20px; margin-bottom:2px;">📋</div>History
+      </a>
+    </div>
+  </nav>
+  <style>
+    @media (max-width: 900px) {
+      #bottomNav { display: block !important; }
+      .main { padding-bottom: 80px !important; }
+      .sidebar { display: none !important; }
+    }
+  </style>
+
+</body>
+</html>
