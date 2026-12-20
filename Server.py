@@ -5,7 +5,7 @@ from flask import Flask, jsonify, send_from_directory
 import requests
 requests.packages.urllib3.disable_warnings()
 app = Flask(__name__, static_folder="web", static_url_path="")
-IBKR = "https://localhost:5000/v1/api"
+IBKR = "https://descending-jewelry-dreams-talent.trycloudflare.com/v1/api"
 SESSION_MINUTES = 60
 MAX_PRICE = 5.0
 MIN_PRICE = 0.10
