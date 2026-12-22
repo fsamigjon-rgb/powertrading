@@ -176,6 +176,20 @@ def api_session_stop():
         HISTORY["signals"] = list(STATE["signals"]) + HISTORY.get("signals", [])
         save_history(HISTORY)
     return jsonify({"ok":True})
+
+CURRENT_TF = "5min"
+
+@app.post("/api/timeframe")
+def set_timeframe():
+    global CURRENT_TF
+    data = request.get_json() or {}
+    CURRENT_TF = data.get("tf", "5min")
+    return jsonify({"ok": True, "tf": CURRENT_TF})
+
+@app.get("/api/timeframe")
+def get_timeframe():
+    return jsonify({"tf": CURRENT_TF})
+
 @app.get("/")
 def index(): return send_from_directory("web", "index.html")
 @app.get("/<path:path>")
